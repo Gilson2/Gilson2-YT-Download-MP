@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donwloader de Musicas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+
+    <style>
+        label,
+        input,
+        button {
+            margin-bottom: 10px;
+        }
+        #barra_progresso{
+            margin-top: 10px;
+            display: none;
+        }
+        .barra-container {
+            background-color: #ccc;
+            height: 20px;
+            width: 100%;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+    </style>
+</head>
+
+<body>    
+    <div class="container">
+        <div id="caixalogingg">
+            <h1>Gerador de Mídias do Youtube</h1>
+            <form id="Formulariodonw" method="POST" action="/baixar">
+                <div>
+                    <h2 for="url"> Url para Extração de Audio:</h2>
+                    <input type="url" id="url" name="url" required style="width: 100%; padding-block: 6px;">
+                </div>
+                <div>
+                    <label for="formato">Formato:</label>
+                    <div>
+                    <select name="formato" id="formato" style="padding-block: 6px; margin-bottom: 10px; width: 100%;">
+                        <option value="" disabled selected>Escolha um formato</option>
+                        <option value="MP3">MP3</option>>
+                        <option value="WAV">WAV</option>>
+                       <!----- <option value="MP4">MP4</option>> ---->
+                        <option value="MP3 +">MP3 +</option>
+                    </select>
+                    </div>
+                    <button id="btnAudio" type="submit" style="position: relative; transition: none; cursor: move; width: 100%;">Criar arquivo </button>
+
+                </div>
+            <div id="error"></div>
+        </form> 
+        </form>
+        <details>
+                <summary>Expandir: Download de video:</summary>
+                <form id="formPlaylist" method="POST" action="/baixar_video">
+                    <div>
+                        <h2 for="url"> Url para Download de Video: </h2>
+                        <input type="url" id="url" name="url" style="width: 100% ; padding-block: 6px;" required>
+                        <button id="btnVideo" type="submit" style=" position: relative; transition: none; cursor: move; width: 100%;">Criar video </button>
+                    </div>
+                </form>
+            </details>
+        <details>
+
+            <summary>Expandir: Download de Playlist (Music):</summary>
+            <form id="FormularioDownloaddePlaylist" method="POST" action="/baixar_playlist">
+                <div>
+                    <h2 for="url"> Url para Download de Playlist: </h2>
+                    <input type="text" id="url" name="url" style="width: 100% ; padding-block: 6px;" pattern="https://music.youtube.com/playlist\?list\=[a-zA-Z0-9_-]+|https://www.youtube.com/playlist\?list\=[a-zA-Z0-9_-]+" required>
+                </div>
+                <div>
+                    <button type="submit" style=" position: relative; transition: none; cursor: move; width: 100%;" id="btnPlaylist">Criar video </button>
+                </div>
+                <div> <label>Nota: Musicas de Playlist são baixadas diretamente na pasta do Executavel.</label></div>
+            </form>
+        </details>
+        {% if ultima_musica %}
+        <h2>Último Arquivo Baixado:</h2>
+        <p><a href="{{ url_for('tela_down', musica=ultima_musica) }}">{{ ultima_musica }}</a></p>
+        {% else %}
+        <p>Nenhuma música baixada ainda.</p>
+        {% endif %} 
+
+        <button onclick="window.location.href='{{ url_for('listagem') }}'">Listar Musicas Baixadas</button>
+        <summary>Sobre</summary>
+        <p>Sistema criado pelo Brother of Jorel - Gilson 2025</p>
+    <div>
+        <script> /* animação de load */
+        document.getElementById('Formulariodonw').addEventListener('submit', function(event) {
+            event.preventDefault(); // Impede o envio do formulário
+            var btnAudio = document.getElementById('btnAudio');
+            btnAudio.disabled = true; // Desabilita o botão
+            btnAudio.innerHTML = '<span class="spinner"></span> Criando arquivo...'; // Adiciona o spinner
+            this.submit(); // Envia o formulário
+        });
+        </script>
+        <script>
+        document.getElementById('FormularioDownloaddePlaylist').addEventListener('submit', function(event) {
+            event.preventDefault(); // Impede o envio do formulário
+            var btnPlaylist = document.getElementById('btnPlaylist');
+            btnPlaylist.disabled = true; // Desabilita o botão
+            btnPlaylist.innerHTML = '<span class="spinner"></span> Baixando Playlist...'; // Adiciona o spinner
+            this.submit(); // Envia o formulário
+        });
+        </script>
+<script>
+    document.getElementById('Formulariodonw').addEventListener('submit', function(event) {
+        event.preventDefault(); // Impede o envio do formulário
+        fetch ('/baixar', {
+            method: 'POST',
+            body: new FormData(this)
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log("Sucesso:", data);
+        })
+        .catch(error => {
+            console.error("Erro capturado:", error);
+        });
+    });
+
+</script>
+<script>
+    document.getAnimations('FormularioDownloaddePlaylist').addEventListener('submit', function(event) {
+        event.preventDefault(); // Impede o envio do formulário
+        fetch ('/baixar_playlist', {
+            method: 'POST',
+            body: new FormData(this)
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log("Sucesso:", data);
+        })
+        .catch(error => {
+            console.error("Erro capturado:", error);
+        });
+    }); 
+</script>
+
+</body>
+
+</html>

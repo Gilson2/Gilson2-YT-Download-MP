@@ -1,0 +1,10 @@
+Flask
+pytube
+pytubefix
+moviepy
+Pillow
+eyed3
+requests
+imageio[ffmpeg]
+numpy
+tqdm

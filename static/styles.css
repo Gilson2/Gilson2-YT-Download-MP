@@ -1,0 +1,29 @@
+body{
+    font-family: Arial, sans-serif;
+    align-items: center;
+}
+
+button {
+    background-color: #e2e2e2;
+    color: #000000;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-align: center;
+}
+
+
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 80px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.521);
+    margin-bottom: 2px;
+    align-content: center;
+    justify-items: center;
+}
