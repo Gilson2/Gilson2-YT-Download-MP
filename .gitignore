@@ -1,7 +1,4 @@
 build/
-dist/
-FuncComCMD/build/
-FuncComCMD/dist/
 *.pkg
 *.spec
 __pycache__/
